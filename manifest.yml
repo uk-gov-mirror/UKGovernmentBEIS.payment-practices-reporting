@@ -1,0 +1,5 @@
+applications:
+  - name: ppr
+    stack: cflinuxfs3
+    buildpacks:
+      - https://github.com/cloudfoundry/java-buildpack.git #906044b-https://github.com/cloudfoundry/java-buildpack.git#906044b
