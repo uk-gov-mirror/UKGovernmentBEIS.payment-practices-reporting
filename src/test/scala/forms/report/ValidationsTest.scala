@@ -21,9 +21,11 @@ import config.ServiceConfig
 import org.scalatest.{EitherValues, Matchers, OptionValues, WordSpecLike}
 import play.api.data.FormError
 import utils.SystemTimeSource
+import services.SessionService
 
-class ValidationsTest extends WordSpecLike with Matchers with OptionValues with EitherValues {
-  val sut = new Validations(new SystemTimeSource, ServiceConfig.empty)
+abstract class ValidationsTest extends WordSpecLike with Matchers with OptionValues with EitherValues {
+  val sessionService: SessionService
+  val sut = new Validations(new SystemTimeSource, ServiceConfig.empty, sessionService)
 
   "paymentTerms" should {
     "raise an error if the shortest payment period is not less than the longest payment period" in {

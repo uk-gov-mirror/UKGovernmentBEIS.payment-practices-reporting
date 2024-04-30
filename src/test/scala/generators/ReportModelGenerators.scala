@@ -80,11 +80,12 @@ object ReportModelGenerators {
     genText(disputeResolutionCharCount).map(DisputeResolution)
 
   val genPaymentStatistics: Gen[PaymentStatistics] = for {
-    days <- Gen.chooseNum(0, 90)
-    split <- arbitrary[PercentageSplit]
+    didMakePayment <- arbitrary[Option[YesNo]]
+    days <- arbitrary[Option[Int]]
+    split = Option.apply(PercentageSplit(0,1,2))
     paidLate <- Gen.chooseNum(0, 100)
   } yield {
-    PaymentStatistics(days, split, paidLate)
+    PaymentStatistics(didMakePayment, days, split, paidLate)
   }
 
   val genPaymentTermsChanged: Gen[PaymentTermsChanged] = for {
@@ -134,8 +135,9 @@ object ReportModelGenerators {
   val genReportingPeriodFormModel: Gen[ReportingPeriodFormModel] = for {
     dateRange <- arbitrary[DateRange]
     hasQC <- arbitrary[YesNo]
-  } yield ReportingPeriodFormModel(dateRange, hasQC)
-
+    didMakePayments <- arbitrary[Option[YesNo]]
+  } yield ReportingPeriodFormModel(dateRange, hasQC, didMakePayments)
+  
   val genReportReviewModel: Gen[ReportReviewModel] = for {
     confirmedBy <- genText(50)
     confirmed <- arbitrary[Boolean]

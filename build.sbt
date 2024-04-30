@@ -6,7 +6,7 @@ organization := "uk.gov.beis.digital"
 
 git.useGitDescribe in ThisBuild := true
 
-scalaVersion in ThisBuild := "2.11.8"
+scalaVersion in ThisBuild := "2.11.12"
 
 val commonScalacOptions = Seq(
   "-deprecation",
@@ -28,7 +28,7 @@ lazy val `payment-practices-reporting` = project.in(file("."))
   .settings(Defaults.itSettings: _*)
 
 resolvers += Resolver.bintrayRepo("gov-uk-notify", "maven")
-resolvers += Resolver.bintrayRepo("hmrc", "releases")
+resolvers += MavenRepository("HMRC-open-artefacts-maven2", "https://open.artefacts.tax.service.gov.uk/maven2")
 
 val playSlickVersion = "2.1.0"
 
@@ -62,9 +62,9 @@ libraryDependencies ++= Seq(
 
   "eu.timepit" %% "refined" % "0.6.1",
   "org.scalactic" %% "scalactic" % "3.0.1",
-  "uk.gov.service.notify" % "notifications-java-client" % "3.1.1-RELEASE",
+  "uk.gov.service.notify" % "notifications-java-client" % "3.8.0-RELEASE",
 
-  "uk.gov.hmrc" %% "play-conditional-form-mapping" % "0.2.0",
+  "uk.gov.hmrc" %% "play-conditional-form-mapping" % "1.1.0-play-25",
 
   "org.scalatest" %% "scalatest" % "3.0.1" % Test,
   "org.scalacheck" %% "scalacheck" % "1.13.4" % Test) ++
